@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title><style>
+body {
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ffd6e0,#ffeef3);
+  overflow:hidden;
+  text-align:center;
+}
+
+.page {
+  position:absolute;
+  width:100%;
+  height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  animation:fade 1s ease;
+}
+
+.active {display:flex;}
+
+@keyframes fade {
+  from{opacity:0;transform:translateY(20px);} 
+  to{opacity:1;transform:translateY(0);} 
+}
+
+button {
+  padding:14px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  background:#ff4b6e;
+  color:white;
+  cursor:pointer;
+  margin-top:20px;
+  box-shadow:0 0 15px rgba(255,75,110,.6);
+  transition:.3s;
+}
+
+button:hover {transform:scale(1.05);}
+
+textarea {
+  padding:12px;
+  border-radius:15px;
+  border:none;
+  width:280px;
+  height:100px;
+  font-size:16px;
+}
+
+.heart {
+  position:absolute;
+  color:#ff4b6e;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float {
+  from{transform:translateY(100vh);} 
+  to{transform:translateY(-10vh);} 
+}
+
+.firework {
+  position:absolute;
+  font-size:30px;
+  animation:boom 1s ease infinite alternate;
+}
+
+@keyframes boom{
+  from{transform:scale(1);} 
+  to{transform:scale(1.6);} 
+}
+
+h1,h2,p{max-width:650px;padding:0 20px;}
+</style></head><body><audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio><script>
+for(let i=0;i<20;i++){
+ let h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML='❤';
+ h.style.left=Math.random()*100+'%';
+ h.style.animationDuration=(4+Math.random()*4)+'s';
+ document.body.appendChild(h);
+}
+</script><div class="page active" id="p1">
+<h1>Hey ❤️</h1>
+<p>Aaj tumhare liye ek chhota sa surprise hai... 
+Bas dil ki ek cute si baat kehni hai 😊</p>
+<button onclick="next('p2')">Start</button>
+</div><div class="page" id="p2">
+<h2 id="apology"></h2>
+<button onclick="next('p3')">Next ❤️</button>
+</div><div class="page" id="p3">
+<h2>Honestly bolu… mujhe perfect words nahi aate, but itna pata hai ki tum meri life me special ho.</h2>
+<p>Tumse baat karna meri favourite habit ban chuki hai 🙂<br><br>
+Agar tum ready ho, to main chahta hu hum is bond ko aur special banaye… Will you be mine? ❤️</p>
+<button onclick="yesFlow()">Yes ❤️</button>
+<button onclick="noFlow()">No 💔</button>
+</div><div class="page" id="p4">
+<h2>Sach me? 🥺❤️</h2>
+<p>Kya tum truly meri banna chahti ho?</p>
+<textarea id="msg" placeholder="Apna message..."></textarea><br>
+<button onclick="sendMsg()">Send ❤️</button>
+</div><div class="page" id="celebrate">
+<h1>Yayyy ❤️🥳</h1>
+<p>Ab officially tum meri favourite person ho.</p>
+<div class="firework" style="top:20%;left:20%">✨</div>
+<div class="firework" style="top:30%;right:25%">💖</div>
+</div><script>
+function next(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+function yesFlow(){ next('p4'); }
+
+function noFlow(){
+ window.open('https://wa.me/919411409919?text=I respect your feelings 🙂');
+}
+
+function sendMsg(){
+ let m=document.getElementById('msg').value;
+ window.open('https://wa.me/919411409919?text='+encodeURIComponent(m));
+ next('celebrate');
+}
+
+const text=`Sabse pehle… I'm really sorry 🥺
+Aaj jo bhi hua wo ek misunderstanding thi, aur honestly mujhe bura laga ki tum hurt hui.
+Promise karta hu aisa dobara nahi hoga.
+Tum mere liye important ho ❤️`;
+
+let i=0;
+function type(){
+ if(i<text.length){
+  document.getElementById('apology').innerHTML+=text.charAt(i);
+  i++;setTimeout(type,35);
+ }
+}
+type();
+</script></body>
+</html>
